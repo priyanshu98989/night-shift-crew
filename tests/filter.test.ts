@@ -29,6 +29,8 @@ test("isSafeIssue accepts minor code smell in single file", () => {
 
 test("isSafeIssue rejects major/security/multi-file", () => {
   assert.equal(isSafeIssue(issue({ severity: "MAJOR" })), false);
+  assert.equal(isSafeIssue(issue({ type: "CODE_SMELL", rule: "typescript:S8786", severity: "MAJOR" })), true);
+  assert.equal(isSafeIssue(issue({ type: "CODE_SMELL", rule: "typescript:S1234", severity: "MAJOR" })), false);
   assert.equal(isSafeIssue(issue({ type: "VULNERABILITY" })), false);
   assert.equal(isSafeIssue(issue({ type: "SECURITY_HOTSPOT" })), false);
   assert.equal(isSafeIssue(issue({ component: "myproj" })), false);

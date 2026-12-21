@@ -30,7 +30,9 @@ export function isSafeIssue(issue: SonarIssue): issue is SafeIssue {
   }
 
   if (!ALLOWED_SEVERITIES.has(issue.severity)) {
-    return false;
+    if (!(issue.type === "CODE_SMELL" && issue.rule === "typescript:S8786" && issue.severity === "MAJOR")) {
+      return false;
+    }
   }
 
   if (issue.type === "BUG" && issue.severity !== "MINOR" && issue.severity !== "INFO") {
