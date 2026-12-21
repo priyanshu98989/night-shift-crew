@@ -1,6 +1,7 @@
 ﻿import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
+import crypto from "node:crypto";
 import { resolveIssuePath, safeRelativePath } from "./scope.js";
 import { sanitizeText } from "./sanitize.js";
 import { runShell } from "./shell.js";
@@ -44,7 +45,7 @@ export async function runTirionFix(options: TirionRunOptions): Promise<TirionRes
     return runDryRunFix(options);
   }
 
-  const resultFile = path.join(os.tmpdir(), `tirion-result-${Date.now()}-${Math.random().toString(16).slice(2)}.json`);
+  const resultFile = path.join(os.tmpdir(), `tirion-result-${Date.now()}-${crypto.randomBytes(8).toString("hex")}.json`);
   const args = [
     "--cd",
     options.repoDir,
