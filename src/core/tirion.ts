@@ -36,7 +36,7 @@ export function buildFixPrompt(issue: { key: string; rule: string; filePath: str
     `- Do not refactor unrelated code.`,
     `- Keep behavior the same except fixing this issue.`,
     `- Do not add secrets or unsafe code.`,
-    `- After editing, run the smallest relevant verification if available.`,
+    `- Make the single edit and stop. Do not run tests, typecheck or any shell command; the caller verifies. Keep behavior identical: for regex fixes preserve exact semantics, for example replace /\/+$/ with a loop or endsWith that still strips all trailing slashes.`,
     `Return a short summary of what changed.`
   ].join("\n");
 }
