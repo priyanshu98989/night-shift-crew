@@ -65,7 +65,11 @@ function boolEnv(name: string, fallback: boolean): boolean {
 }
 
 export function loadConfig(requireSonar = true): AppConfig {
-  const sonarHost = (optional("SONAR_HOST") || "https://sonarcloud.io").replace(/\/+$/, "");
+  let rawSonarHost = optional("SONAR_HOST") || "https://sonarcloud.io";
+  while (rawSonarHost.endsWith("/")) {
+    rawSonarHost = rawSonarHost.slice(0, -1);
+  }
+  const sonarHost = rawSonarHost;
   let parsedHost: URL;
   try {
     parsedHost = new URL(sonarHost);
