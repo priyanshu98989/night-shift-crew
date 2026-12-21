@@ -170,5 +170,9 @@ export async function isMerged(repoDir: string, base: string, branch: string): P
 }
 
 export function repoDisplayName(repoDir: string): string {
-  return path.basename(repoDir.replace(/[\\/]+$/, ""));
+  let cleaned = repoDir;
+  while (cleaned.length > 0 && (cleaned.endsWith("/") || cleaned.endsWith("\\"))) {
+    cleaned = cleaned.slice(0, -1);
+  }
+  return path.basename(cleaned);
 }
