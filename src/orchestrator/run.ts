@@ -368,6 +368,16 @@ async function processIssueSteps(
 
       transitionIssue(state, issueKey, "tirion_done", "tirion reported success");
       saveState(config.stateDir, state);
+
+      const baseCommit = (await git.git(["rev-parse", `origin/${config.targetBranch}`], repoDir, true)).exitCode === 0
+        ? (await git.git(["rev-parse", `origin/${config.targetBranch}`], repoDir)).stdout.trim()
+        : (await git.git(["rev-parse", config.targetBranch], repoDir)).stdout.trim();
+      const currentHead = await git.getHeadSha(repoDir);
+      if (baseCommit && currentHead && baseCommit !== currentHead) {
+        await git.softResetToCommit(repoDir, baseCommit);
+        logger.info("TIRION_END", "Repository HEAD differed from base commit after Tirion run; ran git reset --soft", { baseCommit, currentHead }, issueKey);
+      }
+
       action = "commit";
     }
   }

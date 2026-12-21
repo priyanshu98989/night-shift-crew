@@ -137,6 +137,11 @@ export async function deleteLocalBranch(repoDir: string, branch: string): Promis
   await git(["branch", "-D", safeRef(branch)], repoDir, true);
 }
 
+export async function softResetToCommit(repoDir: string, commitOrRef: string): Promise<void> {
+  const ref = safeRef(commitOrRef, "commit");
+  await git(["reset", "--soft", ref], repoDir);
+}
+
 export async function deleteRemoteBranch(repoDir: string, branch: string): Promise<void> {
   await git(["push", "origin", "--delete", safeRef(branch)], repoDir, true);
 }

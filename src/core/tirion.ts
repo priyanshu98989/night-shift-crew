@@ -31,6 +31,7 @@ export function buildFixPrompt(issue: { key: string; rule: string; filePath: str
     `Message: ${sanitizeText(issue.message, 1000)}`,
     ``,
     `Constraints:`,
+    `- Edit only the one file. Do not run any git command and do not commit.`,
     `- Change only ${filePath}. Any change to another file will be rejected and reverted.`,
     `- Do not refactor unrelated code.`,
     `- Keep behavior the same except fixing this issue.`,

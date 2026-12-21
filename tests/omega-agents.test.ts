@@ -8,6 +8,8 @@ import { runFixer } from "../src/agents/fixer.js";
 import { decideGateWithOmega } from "../src/agents/gate.js";
 import { reviewWithOmega } from "../src/agents/reviewer.js";
 import { createInitialState, issueToRecord } from "../src/core/state.js";
+import * as git from "../src/core/git.js";
+import { runShell } from "../src/core/shell.js";
 import type { OmegaApp } from "../src/core/omega.js";
 import type { SafeIssue } from "../src/sonarqube/types.js";
 import type { GateResult } from "../src/types.js";
@@ -84,3 +86,31 @@ test("Reviewer runs as Omega agent when configured", async () => {
   assert.deepEqual(calls, ["reviewer"]);
   assert.equal(text, "Minimal fix, gate passed.");
 });
+
+test("git reset soft runs when HEAD differs from base after commit", async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "nsc-reset-"));
+  await runShell("git", ["init", "-b", "main"], { cwd: dir });
+  await runShell("git", ["config", "user.name", "Test"], { cwd: dir });
+  await runShell("git", ["config", "user.email", "test@test.com"], { cwd: dir });
+  fs.writeFileSync(path.join(dir, "README.md"), "# Init\n", "utf8");
+  await runShell("git", ["add", "README.md"], { cwd: dir });
+  await runShell("git", ["commit", "-m", "init"], { cwd: dir });
+  const baseCommit = (await git.git(["rev-parse", "HEAD"], dir)).stdout.trim();
+
+  // Create branch and make a commit (simulating Tirion committing internally)
+  await runShell("git", ["checkout", "-b", "fix-branch"], { cwd: dir });
+  fs.writeFileSync(path.join(dir, "README.md"), "# Init modified\n", "utf8");
+  await runShell("git", ["add", "README.md"], { cwd: dir });
+  await runShell("git", ["commit", "-m", "tirion commit"], { cwd: dir });
+  const headBefore = (await git.git(["rev-parse", "HEAD"], dir)).stdout.trim();
+  assert.notEqual(headBefore, baseCommit);
+
+  // Run soft reset to base commit
+  await git.softResetToCommit(dir, baseCommit);
+  const headAfter = (await git.git(["rev-parse", "HEAD"], dir)).stdout.trim();
+  assert.equal(headAfter, baseCommit);
+
+  const changed = await git.listChangedFiles(dir);
+  assert.deepEqual(changed, ["README.md"]);
+});
+
