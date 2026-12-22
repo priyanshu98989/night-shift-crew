@@ -136,7 +136,11 @@ async function runDryRunFix(options: TirionRunOptions): Promise<TirionResult> {
   } else if (/==\s*null/.test(line) && !/===\s*null/.test(line)) {
     next = line.replace(/==\s*null/, "=== null");
   } else if (!line.trim().startsWith("//") && line.trim().length > 0) {
-    next = line.replace(/\s+$/, "");
+  next = line;
+    // Strip trailing whitespace character-by-character to avoid regex backtracking
+    while (next.charCodeAt(next.length - 1) < 32 && next.charCodeAt(next.length - 1) >= 9) {
+      next = next.slice(0, -1);
+    }
     if (next === line) {
       // no-op safe marker: add a trailing comment only if truly nothing else to do
       next = line + " /* night-shift-reviewed */";
