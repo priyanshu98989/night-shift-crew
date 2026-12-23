@@ -1,0 +1,27 @@
+
+> tech-debt-night-crew@0.1.0 start
+> tsx src/scripts/start.ts
+
+[2026-12-22T23:50:08.849Z] [INFO] [RUN_START] Starting night crew run {"runId":"9e687a7e-415e-4410-887f-dc0e5eb88478","dryRun":false,"targetRepo":"D:\\Dukaan Sathi\\dukaan-sathi","targetBranch":"main","model":"ollama:qwen3.5:4b","modelKeyPresent":false}
+[2026-12-22T23:50:10.199Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-22T23:50:11.063Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-22T23:50:11.066Z] [INFO] [ISSUE_PICKED] (issue=AaKdtuo4d_fgI8Z94Jmv) selected highest-priority SAFE issue {"issueKey":"AaKdtuo4d_fgI8Z94Jmv","file":"server/middleware/auth.js","line":60,"rule":"javascript:S8786"}
+[2026-12-22T23:50:12.563Z] [INFO] [BRANCH_CREATED] (issue=AaKdtuo4d_fgI8Z94Jmv) Created/resetted work branch {"branch":"nightshift/aakdtuo4d-fgi8z94jmv","base":"main"}
+[2026-12-22T23:50:12.564Z] [INFO] [TIRION_START] (issue=AaKdtuo4d_fgI8Z94Jmv) Running Tirion fixer {"branch":"nightshift/aakdtuo4d-fgi8z94jmv","attempt":1,"file":"server/middleware/auth.js"}
+[2026-12-22T23:50:41.686Z] [INFO] [TIRION_END] (issue=AaKdtuo4d_fgI8Z94Jmv) Tirion finished {"ok":true,"exitCode":0,"exitClassification":"success","sessionId":"sess_e8e8e8d1a8a671c3"}
+[2026-12-22T23:50:42.239Z] [INFO] [DIFF_VALIDATED] (issue=AaKdtuo4d_fgI8Z94Jmv) Checking diff scope {"changed":["server/middleware/auth.js"]}
+[2026-12-22T23:50:42.480Z] [INFO] [COMMIT_CREATED] (issue=AaKdtuo4d_fgI8Z94Jmv) Committed fix {"sha":"97addef9faa2b826f8d9b5efd935c82b01e8b810","changed":["server/middleware/auth.js"]}
+[2026-12-22T23:50:44.114Z] [WARN] [STEP_RETRY] (issue=AaKdtuo4d_fgI8Z94Jmv) Push failed, retrying {"attempt":1,"delayMs":2000,"error":"Command failed (1): git push -u origin nightshift/aakdtuo4d-fgi8z94jmv\nTo https://github.com/priyanshu98989/Dukaan-Sathi.git\n ! [rejected]        nightshift/aakdtuo4d-fgi8z94jmv -> nightshift/aakdtuo4d-fgi8z94jmv (non-fast-forward)\nerror: failed to push some refs to 'https://github.com/priyanshu98989/Dukaan-Sathi.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the re...
+[2026-12-22T23:50:47.455Z] [WARN] [STEP_RETRY] (issue=AaKdtuo4d_fgI8Z94Jmv) Push failed, retrying {"attempt":2,"delayMs":4000,"error":"Command failed (1): git push -u origin nightshift/aakdtuo4d-fgi8z94jmv\nTo https://github.com/priyanshu98989/Dukaan-Sathi.git\n ! [rejected]        nightshift/aakdtuo4d-fgi8z94jmv -> nightshift/aakdtuo4d-fgi8z94jmv (non-fast-forward)\nerror: failed to push some refs to 'https://github.com/priyanshu98989/Dukaan-Sathi.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the re...
+[2026-12-22T23:50:53.010Z] [WARN] [REVERTED] (issue=AaKdtuo4d_fgI8Z94Jmv) Reverting issue attempt {"reason":"error:Command failed (1): git push -u origin nightshift/aakdtuo4d-fgi8z94jmv\nTo https://github.com/priyanshu98989/Dukaan-Sathi.git\n ! [rejected]        nightshift/aakdtuo4d-fgi8z94jmv -> nightshift/aakdtuo4d-fgi8z94jmv (non-fast-forward)\nerror: failed to push some refs to 'https://github.com/priyanshu98989/Dukaan-Sathi.git'\nhint: Updates were rejected because the tip of your current branch is behind\nhint: its remote counterpart. If you want to integrate the remote changes,\nhint:...
+[2026-12-22T23:51:00.880Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-22T23:51:00.881Z] [INFO] [ISSUE_PICKED] (issue=AaKdtuo1d_fgI8Z94Jmu) selected highest-priority SAFE issue {"issueKey":"AaKdtuo1d_fgI8Z94Jmu","file":"server/services/geminiService.js","line":257,"rule":"javascript:S8786"}
+[2026-12-22T23:51:02.357Z] [INFO] [BRANCH_CREATED] (issue=AaKdtuo1d_fgI8Z94Jmu) Created/resetted work branch {"branch":"nightshift/aakdtuo1d-fgi8z94jmu","base":"main"}
+[2026-12-22T23:51:02.358Z] [INFO] [TIRION_START] (issue=AaKdtuo1d_fgI8Z94Jmu) Running Tirion fixer {"branch":"nightshift/aakdtuo1d-fgi8z94jmu","attempt":1,"file":"server/services/geminiService.js"}
+[2026-12-22T23:56:06.564Z] [INFO] [TIRION_END] (issue=AaKdtuo1d_fgI8Z94Jmu) Tirion finished {"ok":false,"exitCode":143,"exitClassification":"cancelled","sessionId":"sess_4e2fb0a2788b4039"}
+[2026-12-22T23:56:06.564Z] [WARN] [REVERTED] (issue=AaKdtuo1d_fgI8Z94Jmu) Reverting issue attempt {"reason":"tirion_failed:cancelled","branch":"nightshift/aakdtuo1d-fgi8z94jmu"}
+[2026-12-22T23:56:14.793Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-22T23:56:14.794Z] [INFO] [ISSUES_FETCHED] No more issues: no eligible SAFE issues remaining {"remaining":0}
+[2026-12-22T23:56:15.143Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-22T23:56:15.454Z] [INFO] [REPORT_GENERATED] Morning report generated {"md":"D:\\night-shift\\night-crew\\reports\\morning-report-9e687a7e-415e-4410-887f-dc0e5eb88478.md","html":"D:\\night-shift\\night-crew\\reports\\morning-report-9e687a7e-415e-4410-887f-dc0e5eb88478.html"}
+[2026-12-22T23:56:15.455Z] [INFO] [RUN_END] Night crew run finished {"stats":{"fixed":0,"skipped":0,"reverted":2,"failedSteps":1,"tirionCalls":2},"status":"completed"}

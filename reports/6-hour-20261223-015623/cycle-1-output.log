@@ -1,0 +1,10 @@
+
+> tech-debt-night-crew@0.1.0 start
+> tsx src/scripts/start.ts
+
+[2026-12-22T20:26:27.800Z] [INFO] [RUN_RESUME] Resuming night crew run {"runId":"65f40749-dfee-4ac3-b4cc-f7d5f9e68406","dryRun":false,"targetRepo":"D:\\Dukaan Sathi\\dukaan-sathi","targetBranch":"main","model":"ollama:qwen3.5:4b","modelKeyPresent":false}
+[2026-12-22T20:26:29.582Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-22T20:26:29.583Z] [INFO] [ISSUES_FETCHED] No more issues: no eligible SAFE issues remaining {"remaining":0}
+[2026-12-22T20:26:29.984Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-22T20:26:30.251Z] [INFO] [REPORT_GENERATED] Morning report generated {"md":"D:\\night-shift\\night-crew\\reports\\morning-report-65f40749-dfee-4ac3-b4cc-f7d5f9e68406.md","html":"D:\\night-shift\\night-crew\\reports\\morning-report-65f40749-dfee-4ac3-b4cc-f7d5f9e68406.html"}
+[2026-12-22T20:26:30.252Z] [INFO] [RUN_END] Night crew run finished {"stats":{"fixed":0,"skipped":0,"reverted":2,"failedSteps":2,"tirionCalls":2},"status":"completed"}

@@ -1,0 +1,23 @@
+
+> tech-debt-night-crew@0.1.0 start
+> tsx src/scripts/start.ts
+
+[2026-12-23T00:14:12.862Z] [INFO] [RUN_START] Starting night crew run {"runId":"37351dde-af11-4bb2-98cb-57a5ad53db7b","dryRun":false,"targetRepo":"D:\\Dukaan Sathi\\dukaan-sathi","targetBranch":"main","model":"ollama:qwen3.5:4b","modelKeyPresent":false}
+[2026-12-23T00:14:14.259Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-23T00:14:14.942Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-23T00:14:14.945Z] [INFO] [ISSUE_PICKED] (issue=AaKdtuo4d_fgI8Z94Jmv) selected highest-priority SAFE issue {"issueKey":"AaKdtuo4d_fgI8Z94Jmv","file":"server/middleware/auth.js","line":60,"rule":"javascript:S8786"}
+[2026-12-23T00:14:16.950Z] [INFO] [BRANCH_CREATED] (issue=AaKdtuo4d_fgI8Z94Jmv) Created/resetted work branch {"branch":"nightshift/aakdtuo4d-fgi8z94jmv","base":"main"}
+[2026-12-23T00:14:16.953Z] [INFO] [TIRION_START] (issue=AaKdtuo4d_fgI8Z94Jmv) Running Tirion fixer {"branch":"nightshift/aakdtuo4d-fgi8z94jmv","attempt":1,"file":"server/middleware/auth.js"}
+[2026-12-23T00:18:16.413Z] [INFO] [TIRION_END] (issue=AaKdtuo4d_fgI8Z94Jmv) Tirion finished {"ok":false,"exitCode":1,"exitClassification":"permission_fail","sessionId":"sess_74bc464063fbbf6d"}
+[2026-12-23T00:18:16.415Z] [WARN] [REVERTED] (issue=AaKdtuo4d_fgI8Z94Jmv) Reverting issue attempt {"reason":"permission_denied","branch":"nightshift/aakdtuo4d-fgi8z94jmv"}
+[2026-12-23T00:18:25.557Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-23T00:18:25.561Z] [INFO] [ISSUE_PICKED] (issue=AaKdtuo1d_fgI8Z94Jmu) selected highest-priority SAFE issue {"issueKey":"AaKdtuo1d_fgI8Z94Jmu","file":"server/services/geminiService.js","line":257,"rule":"javascript:S8786"}
+[2026-12-23T00:18:27.628Z] [INFO] [BRANCH_CREATED] (issue=AaKdtuo1d_fgI8Z94Jmu) Created/resetted work branch {"branch":"nightshift/aakdtuo1d-fgi8z94jmu","base":"main"}
+[2026-12-23T00:18:27.631Z] [INFO] [TIRION_START] (issue=AaKdtuo1d_fgI8Z94Jmu) Running Tirion fixer {"branch":"nightshift/aakdtuo1d-fgi8z94jmu","attempt":1,"file":"server/services/geminiService.js"}
+[2026-12-23T00:23:34.636Z] [INFO] [TIRION_END] (issue=AaKdtuo1d_fgI8Z94Jmu) Tirion finished {"ok":false,"exitCode":143,"exitClassification":"cancelled","sessionId":"sess_05e2026df62861ad"}
+[2026-12-23T00:23:34.638Z] [WARN] [REVERTED] (issue=AaKdtuo1d_fgI8Z94Jmu) Reverting issue attempt {"reason":"tirion_failed:cancelled","branch":"nightshift/aakdtuo1d-fgi8z94jmu"}
+[2026-12-23T00:23:43.466Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-23T00:23:43.468Z] [INFO] [ISSUES_FETCHED] No more issues: no eligible SAFE issues remaining {"remaining":0}
+[2026-12-23T00:23:43.976Z] [INFO] [ISSUES_FETCHED] Fetched issues {"count":2,"dryRun":false}
+[2026-12-23T00:23:44.292Z] [INFO] [REPORT_GENERATED] Morning report generated {"md":"D:\\night-shift\\night-crew\\reports\\morning-report-37351dde-af11-4bb2-98cb-57a5ad53db7b.md","html":"D:\\night-shift\\night-crew\\reports\\morning-report-37351dde-af11-4bb2-98cb-57a5ad53db7b.html"}
+[2026-12-23T00:23:44.293Z] [INFO] [RUN_END] Night crew run finished {"stats":{"fixed":0,"skipped":1,"reverted":1,"failedSteps":0,"tirionCalls":2},"status":"completed"}

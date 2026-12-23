@@ -1,0 +1,11 @@
+﻿NIGHT CREW FINAL REPORT
+Start: 12/23/2026 01:56:23
+Deadline: 12/23/2026 07:56:23
+Actual end: 12/23/2026 07:57:36
+Total elapsed: 06:01:13.2768605
+Total cycles: 60
+Completed cycles: 0
+Failed cycles: 60
+Total fixes: 0
+CSV: D:\night-shift\night-crew\reports\6-hour-20261223-015623\cycles.csv
+Supervisor log: D:\night-shift\night-crew\reports\6-hour-20261223-015623\supervisor.log
